@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: #fff;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 55px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #667eea;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .gender-options label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+        }
+
+        .gender-options input {
+            width: auto;
+        }
+
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .terms input {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .login a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Create Account</h2>
+        <p class="subtitle">Register to get started!</p>
+
+        <form id="registrationForm">
+
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}"
+                    maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="gender-options">
+                    <label>
+                        <input type="radio" name="gender" value="Male" required> Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender" value="Female"> Female
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender" value="Other"> Other
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-box">
+                    <input type="password" id="password" placeholder="Create password" minlength="8" required>
+                    <span class="toggle" onclick="togglePassword('password', this)">
+                        SHOW
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="password-box">
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                    <span class="toggle" onclick="togglePassword('confirmPassword', this)">
+                        SHOW
+                    </span>
+                </div>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">
+                    I agree to the Terms & Conditions
+                </label>
+            </div>
+
+            <button type="submit">Register Now</button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <p class="login">
+            Already have an account?
+            <a href="#">Login</a>
+        </p>
+
+    </div>
+
+    <script>
+
+        // Show / Hide Password
+        function togglePassword(id, element) {
+            const input = document.getElementById(id);
+
+            if (input.type === "password") {
+                input.type = "text";
+                element.textContent = "HIDE";
+            } else {
+                input.type = "password";
+                element.textContent = "SHOW";
+            }
+        }
+
+        // Registration Form Validation
+        document.getElementById("registrationForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("fullname").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const phone = document.getElementById("phone").value.trim();
+                const password = document.getElementById("password").value;
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                const message = document.getElementById("message");
+
+                message.textContent = "";
+                message.className = "";
+
+                if (name.length < 3) {
+                    showMessage("Name must contain at least 3 characters.", "error");
+                    return;
+                }
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showMessage("Please enter a valid email address.", "error");
+                    return;
+                }
+
+                if (!/^[0-9]{10}$/.test(phone)) {
+                    showMessage("Enter a valid 10-digit phone number.", "error");
+                    return;
+                }
+
+                if (password.length < 8) {
+                    showMessage("Password must be at least 8 characters.", "error");
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showMessage("Passwords do not match!", "error");
+                    return;
+                }
+
+                if (!document.getElementById("terms").checked) {
+                    showMessage("Please accept the Terms & Conditions.", "error");
+                    return;
+                }
+
+                showMessage(
+                    "Registration Successful! Welcome, " + name + "!",
+                    "success"
+                );
+
+                this.reset();
+
+            });
+
+        function showMessage(text, type) {
+            const message = document.getElementById("message");
+            message.textContent = text;
+            message.className = type;
+        }
+
+    </script>
+
+</body>
+
+</html>
