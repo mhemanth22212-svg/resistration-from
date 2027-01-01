@@ -1,423 +1,151 @@
+import re
+import mysql.connector
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern Registration Form</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    background: linear-gradient(135deg, #141e30, #243b55, #667eea);
-    background-size: 200% 200%;
-    animation: gradient 8s ease infinite;
-}
-
-@keyframes gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-.container {
-    width: 100%;
-    max-width: 480px;
-    padding: 35px;
-    background: rgba(255,255,255,0.97);
-    border-radius: 22px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    animation: appear 0.8s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.logo {
-    width: 65px;
-    height: 65px;
-    margin: auto auto 15px;
-    border-radius: 18px;
-    background: linear-gradient(135deg,#667eea,#764ba2);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-h2 {
-    text-align: center;
-    color: #222;
-    font-size: 27px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #888;
-    font-size: 13px;
-    margin: 8px 0 25px;
-}
-
-.form-group {
-    margin-bottom: 17px;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 7px;
-}
-
-.input-box {
-    position: relative;
-}
-
-.input-box input {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1.5px solid #ddd;
-    border-radius: 10px;
-    font-size: 13px;
-    outline: none;
-    transition: 0.3s;
-    background: #fafbff;
-}
-
-.input-box input:focus {
-    border-color: #667eea;
-    background: white;
-    box-shadow: 0 0 0 4px rgba(102,126,234,0.12);
-}
-
-.password-box input {
-    padding-right: 65px;
-}
-
-.toggle {
-    position: absolute;
-    right: 13px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #667eea;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.gender-options {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.gender-options label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 13px;
-    border: 1px solid #ddd;
-    border-radius: 9px;
-    cursor: pointer;
-    font-weight: 400;
-    margin: 0;
-}
-
-.gender-options input {
-    accent-color: #667eea;
-}
-
-.terms {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 20px 0;
-}
-
-.terms input {
-    accent-color: #667eea;
-}
-
-.terms label {
-    margin: 0;
-    font-size: 11px;
-    font-weight: 400;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg,#667eea,#764ba2);
-    color: white;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 6px 15px rgba(102,126,234,0.3);
-}
-
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 22px rgba(102,126,234,0.4);
-}
-
-button:active {
-    transform: scale(0.98);
-}
-
-#strength {
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-#message {
-    text-align: center;
-    margin-top: 15px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.success { color: #159447; }
-.error { color: #e63946; }
-
-.login {
-    text-align: center;
-    margin-top: 22px;
-    font-size: 12px;
-    color: #777;
-}
-
-.login a {
-    color: #667eea;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-@media(max-width: 480px) {
-    .container {
-        padding: 27px 20px;
-    }
-    h2 {
-        font-size: 23px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <div class="logo">R</div>
-
-    <h2>Create Account</h2>
-    <p class="subtitle">Join us today! Create your account.</p>
-
-    <form id="registrationForm">
-
-        <div class="form-group">
-            <label for="fullname">Full Name</label>
-            <div class="input-box">
-                <input type="text" id="fullname"
-                placeholder="Enter your full name" required>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label for="email">Email Address</label>
-            <div class="input-box">
-                <input type="email" id="email"
-                placeholder="example@gmail.com" required>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label for="phone">Phone Number</label>
-            <div class="input-box">
-                <input type="tel" id="phone"
-                placeholder="Enter 10-digit number"
-                pattern="[0-9]{10}" maxlength="10" required>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>Gender</label>
-            <div class="gender-options">
-                <label><input type="radio" name="gender" value="Male" required> Male</label>
-                <label><input type="radio" name="gender" value="Female"> Female</label>
-                <label><input type="radio" name="gender" value="Other"> Other</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label for="password">Password</label>
-            <div class="input-box password-box">
-                <input type="password" id="password"
-                placeholder="Create password" minlength="8" required>
-                <span class="toggle" onclick="togglePassword('password',this)">SHOW</span>
-            </div>
-            <p id="strength"></p>
-        </div>
-
-        <div class="form-group">
-            <label for="confirmPassword">Confirm Password</label>
-            <div class="input-box password-box">
-                <input type="password" id="confirmPassword"
-                placeholder="Confirm password" required>
-                <span class="toggle" onclick="togglePassword('confirmPassword',this)">SHOW</span>
-            </div>
-        </div>
-
-        <div class="terms">
-            <input type="checkbox" id="terms" required>
-            <label for="terms">I agree to the Terms & Conditions</label>
-        </div>
-
-        <button type="submit">Create My Account →</button>
-
-        <p id="message" role="status" aria-live="polite"></p>
-
-    </form>
-
-    <p class="login">
-        Already have an account?
-        <a href="#">Login</a>
-    </p>
-
-</div>
-
-<script>
-
-function togglePassword(id, element) {
-    const input = document.getElementById(id);
-
-    if(input.type === "password") {
-        input.type = "text";
-        element.textContent = "HIDE";
-    } else {
-        input.type = "password";
-        element.textContent = "SHOW";
-    }
-}
-
-// Password strength
-document.getElementById("password").addEventListener("input", function() {
-    const strength = document.getElementById("strength");
-    const password = this.value;
-
-    let score = 0;
-
-    if(password.length >= 8) score++;
-    if(/[A-Z]/.test(password)) score++;
-    if(/[0-9]/.test(password)) score++;
-    if(/[^A-Za-z0-9]/.test(password)) score++;
-
-    if(!password) {
-        strength.textContent = "";
-    } else if(score <= 1) {
-        strength.textContent = "Weak password";
-        strength.style.color = "red";
-    } else if(score <= 3) {
-        strength.textContent = "Medium password";
-        strength.style.color = "orange";
-    } else {
-        strength.textContent = "Strong password";
-        strength.style.color = "green";
-    }
-});
-
-// Form validation
-document.getElementById("registrationForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("fullname").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-    const message = document.getElementById("message");
-
-    message.textContent = "";
-    message.className = "";
-
-    function showMessage(text,type) {
-        message.textContent = text;
-        message.className = type;
-    }
-
-    if(name.length < 3) {
-        showMessage("Name must contain at least 3 characters.","error");
-        return;
-    }
-
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showMessage("Enter a valid email address.","error");
-        return;
-    }
-
-    if(!/^[0-9]{10}$/.test(phone)) {
-        showMessage("Enter a valid 10-digit phone number.","error");
-        return;
-    }
-
-    if(password.length < 8) {
-        showMessage("Password must contain at least 8 characters.","error");
-        return;
-    }
-
-    if(password !== confirmPassword) {
-        showMessage("Passwords do not match!","error");
-        return;
-    }
-
-    if(!document.getElementById("terms").checked) {
-        showMessage("Please accept Terms & Conditions.","error");
-        return;
-    }
-
-    const gender = document.querySelector('input[name="gender"]:checked');
-
-    if(!gender) {
-        showMessage("Please select your gender.","error");
-        return;
-    }
-
-    showMessage("Registration Successful! Welcome, " + name + "!","success");
-
-    this.reset();
-    document.getElementById("strength").textContent = "";
-
-});
-
-</script>
-
-</body>
-</html>
+from flask import (
+    Flask, render_template, request,
+    redirect, url_for, flash, session
+)
+
+from werkzeug.security import (
+    generate_password_hash,
+    check_password_hash
+)
+
+from flask_wtf.csrf import CSRFProtect
+
+from config import Config
+from database import (
+    init_db_pool,
+    create_user,
+    find_user_by_email
+)
+
+app = Flask(__name__)
+app.config.from_object(Config)
+
+csrf = CSRFProtect(app)
+
+init_db_pool(app)
+
+
+# -------------------------
+# Registration
+# -------------------------
+
+@app.route("/")
+def home():
+    if session.get("user_id"):
+        return redirect(url_for("dashboard"))
+
+    return redirect(url_for("register"))
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "POST":
+
+        name = request.form.get("fullname", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        phone = request.form.get("phone", "").strip()
+        gender = request.form.get("gender", "")
+        password = request.form.get("password", "")
+        confirm = request.form.get("confirmPassword", "")
+
+        if len(name) < 3 or len(name) > 100:
+            flash("Name must contain 3 to 100 characters.", "error")
+
+        elif not re.fullmatch(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+", email
+        ):
+            flash("Enter a valid email address.", "error")
+
+        elif not re.fullmatch(r"[0-9]{10}", phone):
+            flash("Enter a valid 10-digit phone number.", "error")
+
+        elif gender not in ["Male", "Female", "Other"]:
+            flash("Please select gender.", "error")
+
+        elif len(password) < 12 or len(password) > 128:
+            flash("Password must contain 12 to 128 characters.", "error")
+
+        elif not (
+            re.search(r"[A-Z]", password)
+            and re.search(r"[a-z]", password)
+            and re.search(r"[0-9]", password)
+            and re.search(r"[^A-Za-z0-9]", password)
+        ):
+            flash("Password needs uppercase, lowercase, number and symbol.", "error")
+
+        elif password != confirm:
+            flash("Passwords do not match.", "error")
+
+        elif request.form.get("terms") != "on":
+            flash("Please accept Terms and Conditions.", "error")
+
+        else:
+            try:
+                existing = find_user_by_email(email)
+
+                if existing:
+                    flash("Email already registered. Please login.", "error")
+
+                else:
+                    hashed_password = generate_password_hash(
+                        password,
+                        method="scrypt"
+                    )
+
+                    create_user(
+                        name,
+                        email,
+                        phone,
+                        gender,
+                        hashed_password
+                    )
+
+                    flash(
+                        "Registration successful! Please login.",
+                        "success"
+                    )
+
+                    return redirect(url_for("login"))
+
+            except mysql.connector.Error:
+                app.logger.exception("Registration database error")
+                flash("Database error. Please try again.", "error")
+
+    return render_template("register.html")
+
+
+# -------------------------
+# Login
+# -------------------------
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    if request.method == "POST":
+
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        try:
+            user = find_user_by_email(email)
+
+            if user and check_password_hash(
+                user["password_hash"], password
+            ):
+
+                session.clear()
+
+                session.permanent = True
+                session["user_id"] = user["id"]
+                session["user_name"] = user["full_name"]
+                session["user_email"] = user["email"]
+
+                return redirect(url_for("dashboard"))
+
+            flash("Invalid email or password.", "error")
+
+        
